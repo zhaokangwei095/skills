@@ -1,0 +1,116 @@
+{
+  "dish": "番茄菌菇汤面",
+  "status": "用于风格迁移的分镜示例；未实做验证，分量和烹饪条件按实际菜谱补充",
+  "format": {
+    "width": 1080,
+    "height": 1440,
+    "language": "zh-CN"
+  },
+  "copy_versions": {
+    "short_body_range": [
+      180,
+      260
+    ],
+    "long_body_range": [
+      900,
+      1100
+    ],
+    "example": "copy-versions.json"
+  },
+  "continuity": {
+    "surface": "近黑哑光细纹台面",
+    "camera": "固定垂直俯拍",
+    "light": "左上方柔光",
+    "cookware": "黑色圆锅，手柄朝左下",
+    "serving_bowl": "无标识深棕粗陶碗",
+    "ingredients": [
+      "番茄块",
+      "鲜菌菇",
+      "细面条",
+      "葱花",
+      "食用油",
+      "水",
+      "盐"
+    ]
+  },
+  "pages": [
+    {
+      "id": "01-cover",
+      "role": "cover",
+      "state": "完成后的汤面，番茄、菌菇和葱花可见",
+      "annotation": null,
+      "text_mode": "none",
+      "prompt_delta": "整只粗陶碗居中，宽约70%，上下黑色留白，无文字"
+    },
+    {
+      "id": "02-ingredients",
+      "role": "ingredients",
+      "state": "现成干细面、番茄块、鲜菌菇、葱花分组；油水盐在配套正文列出",
+      "annotation": null,
+      "text_mode": "none",
+      "prompt_delta": "横向暖棕木砧板居中，现成面条和食材分组留间隙，无文字，无面团及制面工具"
+    },
+    {
+      "id": "03-soup-base",
+      "role": "soup-base",
+      "state": "番茄先炒到软化出汁，再加入菌菇炒软；未加水或面条",
+      "annotation": "番茄炒到出汁|再放入菌菇|一起炒软",
+      "text_mode": "integrated",
+      "font_size": 58,
+      "box": [
+        0.54,
+        0.05,
+        0.95,
+        0.32
+      ],
+      "prompt_delta": "同一黑锅略偏下，静态展示炒好的番茄菌菇底料，右上留黑，无面条、手或动作演示"
+    },
+    {
+      "id": "04-broth-state",
+      "role": "broth-state",
+      "state": "加水煮开后的番茄菌菇汤，面条尚未加入",
+      "annotation": "汤底煮开后|就是这个样子",
+      "text_mode": "integrated",
+      "font_size": 60,
+      "box": [
+        0.53,
+        0.05,
+        0.95,
+        0.32
+      ],
+      "prompt_delta": "同一锅的汤底已经煮开，番茄色汤汁与菌菇清楚，无面条，细小沸腾气泡，右上留黑，不展示倒水动作"
+    },
+    {
+      "id": "05-finish",
+      "role": "finish",
+      "state": "汤煮开后已加入现成细面条，按包装和实际熟度煮熟，调味并撒葱花",
+      "annotation": "水开后下面|煮熟再调味|最后撒葱花",
+      "text_mode": "integrated",
+      "font_size": 62,
+      "box": [
+        0.54,
+        0.05,
+        0.94,
+        0.32
+      ],
+      "prompt_delta": "同一锅内已经完成的汤面，面条自然落在汤里，番茄菌菇与少量葱花可见，右上留黑，无悬空面条、筷子挑面或制面动作"
+    },
+    {
+      "id": "06-finished-detail",
+      "role": "detail",
+      "state": "与封面相同的完成汤面，已盛入同一深棕陶碗；俯拍近裁切显示面条菌菇及汤面，不是新步骤",
+      "annotation": "汤浓的关键|番茄先炒透|再加水煮汤",
+      "text_mode": "integrated",
+      "font_size": 60,
+      "box": [
+        0.54,
+        0.05,
+        0.94,
+        0.32
+      ],
+      "prompt_delta": "同一深棕陶碗成品的较近俯拍取景，面条自然留在碗中，突出菌菇和汤面质感；右上保留暗色注释区，器皿边缘可部分出画，无提面或手部。这是完成后回顾汤底做法的细节页，不是继续加热。"
+    }
+  ],
+  "noodle_source": "现成细面条；不从面团开始，不展示手工制面或悬空挑面",
+  "design_intent": "以静态锅内状态交代烹饪，最后用成品细节说明一条汤底浓稀提示"
+}

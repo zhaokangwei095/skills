@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    :root { --ink: #18242d; --paper: #f8f5ee; --accent: #d55d38; --accent-dark: #a63c23; --glass: rgba(18,29,34,.74); --line: rgba(255,255,255,.24); }
+    * { box-sizing: border-box; } body { margin: 0; min-width: 320px; color: var(--paper); background: var(--ink); font-family: "Noto Serif SC", "Microsoft YaHei", serif; }
+    button { font: inherit; cursor: pointer; } .layer { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; } .layer.active { display: flex; }
+    #background { display: block; z-index: -1; padding: 0; overflow: hidden; } #background img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--ink); opacity: 0; transition: opacity .55s ease; } #background img.active { opacity: 1; }
+    .panel { width: min(100%, 1200px); background: var(--glass); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 18px 48px rgba(0,0,0,.34); backdrop-filter: blur(12px); }
+    #loading { flex-direction: column; gap: 16px; background: var(--ink); z-index: 10; } .progress { width: min(340px, 84vw); height: 8px; background: rgba(255,255,255,.18); border-radius: 4px; overflow: hidden; } .progress span { display: block; width: 0; height: 100%; background: var(--accent); transition: width .2s; }
+    #start { text-align: center; } .start-panel { max-width: 720px; padding: 44px 32px; } h1 { margin: 0 0 18px; font-size: clamp(30px, 5vw, 52px); font-weight: 700; } p { line-height: 1.8; } .primary { border: 0; border-radius: 5px; padding: 13px 30px; background: var(--accent); color: #fff; font-weight: 700; transition: background .2s, transform .2s; } .primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    #game { align-items: flex-end; } .game-panel { padding: 22px; margin-bottom: max(4vh, 22px); } .scene-count { margin: 0 0 8px; color: #e9cfae; font-size: 14px; } #scene-text { margin: 0 0 18px; font-size: clamp(17px, 2vw, 21px); } .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; } .choice { min-height: 76px; border: 1px solid var(--line); border-radius: 5px; padding: 12px; color: var(--paper); background: rgba(255,255,255,.1); text-align: left; transition: background .18s, border-color .18s; } .choice:hover { background: rgba(255,255,255,.2); border-color: #fff; }
+    .modal { text-align: center; max-width: 620px; padding: 30px; } .modal h2 { margin-top: 0; } .modal.correct h2 { color: #b7e5c2; } .modal.wrong h2 { color: #ffc1a9; }
+    #review { overflow: auto; align-items: flex-start; } .review-panel { max-width: 900px; margin: auto; padding: 32px; color: var(--paper); } .review-panel h2 { margin-top: 0; } .review-panel section { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 18px; } .review-panel ol, .review-panel ul { padding-left: 24px; line-height: 1.8; } .history-item { margin: 8px 0; }
+    @media (max-width: 700px) { .layer { padding: 14px; } .start-panel, .review-panel { padding: 28px 20px; } .game-panel { padding: 16px; margin-bottom: 14px; } .choices { grid-template-columns: 1fr; gap: 8px; } .choice { min-height: 58px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="background" class="layer"><img alt=""><img alt=""></section>
+    <section id="loading" class="layer active"><strong>正在准备课堂游戏</strong><div class="progress"><span></span></div><small id="progress-text">0%</small></section>
+    <section id="start" class="layer"><div class="panel start-panel"><h1 id="title"></h1><p id="intro"></p><button class="primary" id="start-button">开始体验</button></div></section>
+    <section id="game" class="layer"><div class="panel game-panel"><p class="scene-count" id="scene-count"></p><p id="scene-text"></p><div class="choices" id="choices"></div></div></section>
+    <section id="feedback" class="layer"><div id="feedback-panel" class="panel modal"><h2 id="feedback-title"></h2><p id="feedback-text"></p><button class="primary" id="feedback-button">继续</button></div></section>
+    <section id="review" class="layer"><div class="panel review-panel"><h2>学习复盘</h2><section><h3>你的选择路径</h3><ol id="history"></ol></section><section><h3>核心知识点</h3><ul id="knowledge"></ul></section><section><h3>课堂讨论</h3><ul id="discussion"></ul></section><button class="primary" id="restart-button">重新体验</button></div></section>
+  </main>
+  <script>
+    const GAME_DATA = {{ game_data }};
+    class GameEngine {
+      constructor(data) { this.data = data; this.scenes = new Map(data.scenes.map(scene => [scene.id, scene])); this.order = Object.fromEntries(data.scenes.map(scene => [scene.id, this.shuffle(scene.choices)])); this.history = []; this.currentId = data.start_scene_id; this.backgrounds = [...document.querySelectorAll('#background img')]; this.visibleBackground = 0; }
+      shuffle(items) { const copy = [...items]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; }
+      setLayer(id) { document.querySelectorAll('.layer:not(#background)').forEach(node => node.classList.remove('active')); document.querySelector(id).classList.add('active'); }
+      setBackground(src) { const next = 1 - this.visibleBackground; this.backgrounds[next].src = src; this.backgrounds[next].classList.add('active'); this.backgrounds[this.visibleBackground].classList.remove('active'); this.visibleBackground = next; }
+      preload() { const images = [this.data.cover_image, ...this.data.scenes.map(scene => scene.image)]; const bar = document.querySelector('.progress span'); const text = document.querySelector('#progress-text'); let complete = 0; return Promise.all(images.map(src => new Promise(resolve => { const img = new Image(); const done = () => { complete++; const percent = Math.round(complete / images.length * 100); bar.style.width = percent + '%'; text.textContent = percent + '%'; resolve(); }; img.onload = done; img.onerror = () => { console.warn('Image failed to preload; the game will continue.'); done(); }; img.src = src; }))); }
+      start() { this.currentId = this.data.start_scene_id; this.history = []; this.setLayer('#game'); this.loadScene(); }
+      loadScene() { const scene = this.scenes.get(this.currentId); this.setBackground(scene.image); document.querySelector('#scene-count').textContent = `场景 ${this.data.scenes.findIndex(item => item.id === scene.id) + 1} / ${this.data.scenes.length}`; document.querySelector('#scene-text').textContent = scene.text; const host = document.querySelector('#choices'); host.replaceChildren(...this.order[scene.id].map(choice => { const button = document.createElement('button'); button.className = 'choice'; button.textContent = choice.text; button.addEventListener('click', () => this.choose(choice)); return button; })); }
+      choose(choice) { const scene = this.scenes.get(this.currentId); this.history.push({ scene: scene.text, choice: choice.text, correct: choice.is_correct }); const panel = document.querySelector('#feedback-panel'); panel.className = `panel modal ${choice.is_correct ? 'correct' : 'wrong'}`; document.querySelector('#feedback-title').textContent = choice.is_correct ? '理解正确' : '再想一想'; document.querySelector('#feedback-text').textContent = choice.feedback; document.querySelector('#feedback-button').textContent = choice.is_correct && choice.next_scene_id === null ? '查看复盘' : (choice.is_correct ? '进入下一场景' : '返回重试'); document.querySelector('#feedback-button').onclick = () => { if (choice.is_correct && choice.next_scene_id === null) this.review(); else { if (choice.is_correct) this.currentId = choice.next_scene_id; this.setLayer('#game'); this.loadScene(); } }; this.setLayer('#feedback'); }
+      review() { this.setBackground(this.data.cover_image); const history = document.querySelector('#history'); history.replaceChildren(...this.history.map(item => { const line = document.createElement('li'); line.className = 'history-item'; line.textContent = `${item.correct ? '✓' : '↻'} ${item.choice}`; return line; })); for (const [id, values] of [['knowledge', this.data.review.knowledge_points], ['discussion', this.data.review.discussion]]) { const target = document.querySelector('#' + id); target.replaceChildren(...values.map(value => { const node = document.createElement('li'); node.textContent = value; return node; })); } this.setLayer('#review'); }
+    }
+    const engine = new GameEngine(GAME_DATA);
+    document.querySelector('#title').textContent = GAME_DATA.title; document.querySelector('#intro').textContent = GAME_DATA.intro; document.querySelector('#start-button').onclick = () => engine.start(); document.querySelector('#restart-button').onclick = () => { engine.setBackground(GAME_DATA.cover_image); engine.setLayer('#start'); };
+    engine.preload().then(() => { engine.setBackground(GAME_DATA.cover_image); engine.setLayer('#start'); });
+  </script>
+</body>
+</html>

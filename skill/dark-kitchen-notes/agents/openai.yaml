@@ -1,0 +1,4 @@
+interface:
+  display_name: "暗调厨房手记"
+  short_description: "制作黑底俯拍与准确中文手写气泡料理图文，配简洁版及约1000字长文案"
+  default_prompt: "使用 $dark-kitchen-notes，把我的菜谱做成黑底俯拍料理图文，过程页加入准确中文手写气泡，并配180至260字简洁版和约1000字长文版文案。"

@@ -1,0 +1,14 @@
+{
+  "title": "静夜思闯关",
+  "intro": "循着诗人的目光，读懂思乡之情。",
+  "cover_image": "images/cover.jpg",
+  "start_scene_id": "1",
+  "scenes": [
+    {"id":"1","text":"夜深人静，诗人看见窗前洒落一片明亮月光，开始细细端详眼前景象。","image":"images/scene1.jpg","choices":[{"text":"看月光映在地上","next_scene_id":"2","is_correct":true,"feedback":"诗句先写所见的明月光。"},{"text":"走出门寻找朋友","next_scene_id":"1","is_correct":false,"feedback":"诗中没有外出寻友。"},{"text":"点灯继续读书","next_scene_id":"1","is_correct":false,"feedback":"诗句写的是月光，不是灯光。"}]},
+    {"id":"2","text":"初看地上光影，诗人一时疑惑，仿佛眼前铺着一层洁白的秋霜。","image":"images/scene2.jpg","choices":[{"text":"怀疑地上结了霜","next_scene_id":"3","is_correct":true,"feedback":"疑是地上霜写出月光的清亮。"},{"text":"认定下起大雪","next_scene_id":"2","is_correct":false,"feedback":"原诗写霜，不写雪。"},{"text":"觉得是河水倒映","next_scene_id":"2","is_correct":false,"feedback":"画面地点在床前地上。"}]},
+    {"id":"3","text":"为了确认眼前光亮的来源，诗人慢慢抬起头，望向深蓝夜空中的明月。","image":"images/scene3.jpg","choices":[{"text":"抬头凝望明月","next_scene_id":"4","is_correct":true,"feedback":"举头望明月直接写出动作。"},{"text":"低头观察地面","next_scene_id":"3","is_correct":false,"feedback":"低头发生在望月之后。"},{"text":"闭眼准备入睡","next_scene_id":"3","is_correct":false,"feedback":"诗人仍在观看与思索。"}]},
+    {"id":"4","text":"皎洁明月牵动远行者的情绪，诗人由眼前月色想到遥远而熟悉的故乡。","image":"images/scene4.jpg","choices":[{"text":"由月亮想起故乡","next_scene_id":"5","is_correct":true,"feedback":"明月触发了思乡情感。"},{"text":"计划明早赏花","next_scene_id":"4","is_correct":false,"feedback":"诗歌情感集中在思乡。"},{"text":"邀请邻居共饮","next_scene_id":"4","is_correct":false,"feedback":"诗中没有人物互动。"}]},
+    {"id":"5","text":"诗人垂下头，心中思念故乡；短短四句，完成了从写景到抒情的自然转折。","image":"images/scene5.jpg","choices":[{"text":"低头表达思乡之情","next_scene_id":null,"is_correct":true,"feedback":"低头思故乡点明全诗情感。"},{"text":"低头捡起书卷","next_scene_id":"5","is_correct":false,"feedback":"低头的原因是思乡。"},{"text":"低头赞美月色","next_scene_id":"5","is_correct":false,"feedback":"赞美月色不是结尾重点。"}]}
+  ],
+  "review":{"knowledge_points":["诗歌以月光起兴，借景抒情。","举头与低头形成动作对照。"],"discussion":["同一轮明月为何容易引发思乡？"]}
+}
