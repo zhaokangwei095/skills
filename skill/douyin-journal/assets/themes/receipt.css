@@ -1,0 +1,51 @@
+:root {
+  --ground: #003a2c;
+  --panel: #fff8e2;
+  --text: #182a22;
+  --accent: #aa2e18;
+  --inverse: #fffcdf;
+  --line: #14332d6b;
+}
+header,
+nav {
+  color: #fff8e2;
+  --accent: #d8ff75;
+  --inverse: #102721;
+  --line: #c6efd069;
+}
+.text {
+  font-family: "Courier New", "Microsoft YaHei", monospace;
+  background: repeating-linear-gradient(#0000 0 3px, #60340006 3px 4px);
+}
+.folio,
+.stamp {
+  border-block: 2px dashed var(--line);
+  padding-block: 10px;
+}
+.row i {
+  background: repeating-linear-gradient(
+    90deg,
+    #132a20 0 4px,
+    transparent 4px 5px
+  );
+}
+.shot img {
+  filter: sepia(0.29);
+  border: 1px solid #142117;
+}
+.numbers b {
+  font: 700 3.9cqw monospace;
+}
+.numbers p {
+  border-top: 1px dashed;
+}
+.items {
+  gap: 1.3em;
+}
+.shot span {
+  font-family: KaiTi, serif;
+}
+h1,
+h2 {
+  font-family: KaiTi, serif;
+}

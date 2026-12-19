@@ -1,0 +1,34 @@
+:root {
+  --ground: #170f0c;
+  --panel: #271813;
+  --text: #fff0ce;
+  --accent: #ff8958;
+  --inverse: #1a0d07;
+  --line: #b585535c;
+}
+.sheet {
+  border-block: 2px solid #cc9a60;
+}
+.shot {
+  padding-block: 9px;
+  border-block: 5px dashed #eecc96;
+}
+.shot img {
+  filter: sepia(0.17);
+}
+h1,
+h2,
+.note {
+  font-family: Georgia, KaiTi, serif;
+}
+.text {
+  background: radial-gradient(
+    ellipse at right bottom,
+    #68311c,
+    transparent 54%
+  );
+}
+.folio,
+.stamp {
+  letter-spacing: 0.09em;
+}

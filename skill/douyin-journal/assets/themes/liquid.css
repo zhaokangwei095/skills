@@ -1,0 +1,29 @@
+:root {
+  --ground: #100821;
+  --panel: #20133c;
+  --text: #f6f2ff;
+  --accent: #dac2ff;
+  --inverse: #260c40;
+  --line: #c8a9ef57;
+}
+.sheet {
+  background: linear-gradient(141deg, #584587, #231447 52%, #2d1555);
+}
+.shot img,
+.miss {
+  border: 2px solid #eae4ff99;
+  border-radius: 32px 7px;
+}
+.numbers b,
+h1,
+h2 {
+  color: #eee6ff;
+  text-shadow: 0 0 23px #ddaeff66;
+}
+.row i {
+  background: linear-gradient(100deg, #9a8cee, #ffd4ff, #a2cfff);
+  border-radius: 20px;
+}
+.items .shot:nth-child(2) img {
+  border-radius: 7px 32px;
+}

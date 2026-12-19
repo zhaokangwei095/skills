@@ -1,0 +1,46 @@
+:root {
+  --ground: #171516;
+  --panel: #fff0d6;
+  --text: #181514;
+  --accent: #b72e13;
+  --inverse: #fff1d8;
+  --line: #100b0966;
+}
+header,
+nav {
+  color: #fff0d6;
+  --accent: #ff7456;
+  --inverse: #151211;
+  --line: #fff0d688;
+}
+.text {
+  background-image: radial-gradient(#40220813 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+.shot img,
+.miss {
+  outline: 3px solid #181514;
+  filter: contrast(1.15);
+}
+h1,
+h2 {
+  font-weight: 1000;
+  transform: rotate(-2deg);
+  text-shadow: 2px 2px #ff8166;
+}
+.row i {
+  background: #ff4728;
+}
+.folio {
+  border-block: 4px solid;
+  padding-block: 0.7em;
+}
+.shot:nth-child(2) {
+  rotate: 3deg;
+}
+.shot:first-child {
+  rotate: -2deg;
+}
+.turn button {
+  border-radius: 0;
+}

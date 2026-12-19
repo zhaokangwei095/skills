@@ -14,6 +14,7 @@
 | [huikuan-zhushou](skill/huikuan-zhushou/SKILL.md) | 为自由职业者和小微商家整理报价、合同、收款确认、对账及催款话术。 |
 | [explore-uncanny](skill/explore-uncanny/SKILL.md) | 根据选题创作伪纪实探险与怪诞巨物主题的竖版图文及配套素材。 |
 | [star-emotion-carousel](skill/star-emotion-carousel/SKILL.md) | 将中文星座或情感文案制作成适合小红书发布的多风格图文轮播。 |
+| [douyin-journal](skill/douyin-journal/SKILL.md) | 把抖音投稿或收藏做成可离线打开的互动网页年报，提供十种叙事风格、创作与收藏样例和可编辑的 PNG 纪念卡。 |
 
 ## 目录结构
 
@@ -27,7 +28,8 @@ skills/
     ├── shangjia-wenan-zhushou/
     ├── huikuan-zhushou/
     ├── explore-uncanny/
-    └── star-emotion-carousel/
+    ├── star-emotion-carousel/
+    └── douyin-journal/
 ```
 
 每个技能目录均以 `SKILL.md` 为入口。
