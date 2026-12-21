@@ -14,7 +14,7 @@
 把下面这段话发给支持 Skill 和本地命令执行的 Agent，就可以先用示例体验。
 
 ```text
-请从 https://github.com/zhaokangwei095/skills/tree/main/skill/douyin-journal 安装 douyin-journal，
+请从 https://github.com/zhaokangwei095/skills/tree/main/douyin-journal 安装 douyin-journal，
 读取 SKILL.md，用内置的摄影博主样例生成十款创作者年报。
 在浏览器里打开选款页，把 index.html 的本地链接发给我。
 ```
@@ -32,7 +32,7 @@
 准备 **Python 3.9 或更高版本**。内置的两组虚构样例已配好数据、文案和图片。先从仓库根目录进入 Skill 目录。
 
 ```sh
-cd skill/douyin-journal
+cd douyin-journal
 ```
 
 如果你已经在包含 `SKILL.md` 的目录中，可以直接运行下面的命令。想体验封面取色，可先运行 `python -m pip install Pillow`。
