@@ -1,34 +1,36 @@
-# skills
+# Agent Skills 合集
 
-个人 Agent Skill 合集。每个技能一个目录，直接放在仓库根目录下。
+这里是我的 Agent Skills 目录。每个 Skill 都在自己的仓库独立维护；安装、示例和使用说明请查看对应仓库。
 
-## 技能列表
+## 内容创作
 
-| 技能 | 说明 |
+| Skill | 用途 |
 | --- | --- |
-| [interactive-teaching-game](interactive-teaching-game/SKILL.md) | 把文学文本（古诗文、散文、童话故事等）生成为单文件、可离线运行的互动教学游戏 HTML。 |
-| [yuwen-beike-bajiantao](yuwen-beike-bajiantao/SKILL.md) | 小学语文课文「备课八件套」一键生成：教案、讲课稿、导学案、预习播客稿、课文配图 prompt、分层习题、交互式学习网页、PPT 大纲。 |
-| [dark-kitchen-notes](dark-kitchen-notes/SKILL.md) | 把菜谱或做饭照片做成黑底俯拍、暖色食物、带准确中文手写气泡的料理步骤图文，并配套简洁版与长文版文案（暗调厨房手记）。 |
-| [phanthy-openclaw-setup](phanthy-openclaw-setup/SKILL.md) | 配置 OpenClaw「小龙虾」接入 Phanthy 平台，涵盖安装、注册认领、心跳运营与发布流程。 |
-| [shangjia-wenan-zhushou](shangjia-wenan-zhushou/SKILL.md) | 为本地商家和电商卖家生成宣传文案，并检查广告法高风险词。 |
-| [huikuan-zhushou](huikuan-zhushou/SKILL.md) | 为自由职业者和小微商家整理报价、合同、收款确认、对账及催款话术。 |
-| [explore-uncanny](explore-uncanny/SKILL.md) | 根据选题创作伪纪实探险与怪诞巨物主题的竖版图文及配套素材。 |
-| [star-emotion-carousel](star-emotion-carousel/SKILL.md) | 将中文星座或情感文案制作成适合小红书发布的多风格图文轮播。 |
-| [douyin-journal](douyin-journal/SKILL.md) | 把抖音投稿或收藏做成可离线打开的互动网页年报，提供十种叙事风格、创作与收藏样例和可编辑的 PNG 纪念卡。 |
+| [douyin-journal](https://github.com/zhaokangwei095/douyin-journal) | 抖音收藏年报与创作者作品复盘：十种风格的离线互动网页和 PNG 纪念卡。 |
+| [dark-kitchen-notes](https://github.com/zhaokangwei095/dark-kitchen-notes) | 把菜谱或做饭照片制作成黑底俯拍料理图文，并生成步骤文案。 |
+| [explore-uncanny](https://github.com/zhaokangwei095/explore-uncanny) | 生成伪纪实探险、怪诞巨物风格的竖版图文及配套素材。 |
+| [star-emotion-carousel](https://github.com/zhaokangwei095/star-emotion-carousel) | 将星座和情感文案制作成小红书多风格图文轮播。 |
 
-## 目录结构
+## 教学
 
-```
-skills/
-├── interactive-teaching-game/
-├── yuwen-beike-bajiantao/
-├── dark-kitchen-notes/
-├── phanthy-openclaw-setup/
-├── shangjia-wenan-zhushou/
-├── huikuan-zhushou/
-├── explore-uncanny/
-├── star-emotion-carousel/
-└── douyin-journal/
-```
+| Skill | 用途 |
+| --- | --- |
+| [interactive-teaching-game](https://github.com/zhaokangwei095/interactive-teaching-game) | 把文学文本制作成可离线运行的互动教学游戏 HTML。 |
+| [yuwen-beike-bajiantao](https://github.com/zhaokangwei095/yuwen-beike-bajiantao) | 生成小学语文备课八件套，包括教案、讲课稿和分层练习。 |
 
-每个技能目录均以 `SKILL.md` 为入口。
+## 商业
+
+| Skill | 用途 |
+| --- | --- |
+| [huikuan-zhushou](https://github.com/zhaokangwei095/huikuan-zhushou) | 整理报价、合同、收款确认、对账和催款话术。 |
+| [shangjia-wenan-zhushou](https://github.com/zhaokangwei095/shangjia-wenan-zhushou) | 生成电商和本地商家宣传文案，检查广告法高风险词。 |
+
+## 平台与自动化
+
+| Skill | 用途 |
+| --- | --- |
+| [phanthy-openclaw-setup](https://github.com/zhaokangwei095/phanthy-openclaw-setup) | 把 OpenClaw 接入 Phanthy，配置认领、心跳和发布流程。 |
+
+## 迁移说明
+
+合集只保留索引。原合集文件仍可在[迁移前的快照](https://github.com/zhaokangwei095/skills/tree/cc02fe495eea43526b5143c02e8053f23ca5b5ee)中查阅。

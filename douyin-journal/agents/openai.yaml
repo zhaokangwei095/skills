@@ -1,4 +1,0 @@
-interface:
-  display_name: "抖音创作与收藏年报"
-  short_description: "根据投稿或收藏，从十个不同角度生成能在浏览器离线打开的互动年报"
-  default_prompt: "用 $douyin-journal 帮我生成今年的抖音创作者年报，用十种不同的内容视角做成互动网页。"
