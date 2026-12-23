@@ -56,7 +56,7 @@ yuwen-beike-bajiantao/
 
 ### 怎么用
 
-1. **安装**：把本文件夹复制到 `~/.claude/skills/yuwen-beike-bajiantao/`（Claude Code），或部署到 Coze / Dify / GPTs 等平台，详见 `platforms/setup-guide.md`。
+1. **安装**：把本文件夹复制到 Claude Code 的 skills 目录，或部署到 Coze / Dify / GPTs 等平台，详见 `platforms/setup-guide.md`。
 2. **给课文**：课文标题或内容，加年级。
 3. **收成果**：八件套文件，按需取用。
 
