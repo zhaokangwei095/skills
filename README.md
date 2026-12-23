@@ -26,9 +26,9 @@
 
 用用户自己的抖音投稿或收藏生成浏览器可直接打开的十种风格互动网页年报（时光胶卷、液态时钟、兴趣气泡、关注手账、午夜唱片、博主星系、字浪冲击、年度小票、山海回声、记忆穹顶）。支持已登录的 `douyin-open-cli`，也支持本地导出记录；单款为独立 HTML，图片、样式和脚本全部内嵌。
 
-![抖音创作者年报液态时钟实际页面截图](skills/douyin-journal/docs/demo-douyin-journal.jpg)
+![抖音创作者年报年度小票实际页面截图](skills/douyin-journal/docs/demo-douyin-journal.jpg)
 
-*实际产物截图：用 Skill 内置的虚构摄影账号数据生成的「液态时钟」创作者年报，可点选月份查看当月作品。*
+*实际产物截图：用虚构摄影账号「迟屿摄影」数据生成的「年度小票」创作者年报，15 条作品累计播放 705,800，可按播放/点赞/评论/收藏/分享切换。*
 
 [运行记录](skills/douyin-journal/docs/demo-douyin-journal.md)
 
