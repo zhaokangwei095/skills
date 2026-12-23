@@ -38,22 +38,25 @@ yuwen-beike-bajiantao/
     └── setup-guide.md        # Coze/Dify/FastGPT/GPTs/Claude 部署指南
 ```
 
-## 快速开始
+## 怎么用
 
-### 方式一:作为 Claude Code skill 使用
+### 能干什么
 
-1. 复制整个文件夹到 `~/.claude/skills/yuwen-beike-bajiantao/`
-2. 在 Claude Code 中输入:"帮我备课《爬天都峰》,三年级"
-3. Claude 会自动调用本 skill 生成八件套
+- 围绕一篇小学语文课文，一次产出八件套：教案、讲课稿、导学案、预习播客稿、课文配图 prompt、分层习题、交互式学习网页、PPT 大纲
+- 基于《义务教育语文课程标准（2022 年版）》核心素养四维度设计
+- 支持经典课文、古诗，也可以只要其中几件
 
-### 方式二:部署到 Coze / Dify / GPTs 等平台
+### 怎么用
 
-参考 `platforms/setup-guide.md` 详细步骤。
+1. **安装**：把本文件夹复制到 `~/.claude/skills/yuwen-beike-bajiantao/`（Claude Code），或部署到 Coze / Dify / GPTs 等平台，详见 `platforms/setup-guide.md`。
+2. **给课文**：课文标题或内容，加年级。
+3. **收成果**：八件套文件，按需取用。
 
-**核心三步**:
-1. 粘贴 `prompts/main-system.md` 到系统提示词位置
-2. 上传 `templates/interactive-web.html` 作为参考文件
-3. 启用图片生成能力
+### 这样对 AI 说
+
+> 用 yuwen-beike-bajiantao 帮我备课《爬天都峰》，三年级。
+
+> 用 yuwen-beike-bajiantao 为《望庐山瀑布》生成教案、分层习题和交互式学习网页三件。
 
 ## 使用示例
 

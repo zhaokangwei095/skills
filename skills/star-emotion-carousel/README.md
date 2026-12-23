@@ -52,35 +52,26 @@ owns the title, focus statement, body copy, or layout.
 the renderer adds a stronger upper-left wash so the generated subject cannot
 compete with the Chinese reading hierarchy.
 
-## Install
+## 怎么用
 
-Clone directly into the Codex skills directory:
+### 能干什么
 
-```powershell
-git clone https://github.com/zhaokangwei095/star-emotion-carousel.git `
-  "$env:USERPROFILE\.codex\skills\star-emotion-carousel"
-```
+- 把写好的中文星座或情感文案，排版成可直接发布的小红书多风格图文轮播
+- 内置六种视觉风格与确定性中文排版，自动分页
+- 生成发布素材包（图片 + 发布文案），支持无字背景的重点四页版
 
-Install Pillow if your Codex runtime does not already include it:
+### 怎么用
 
-```powershell
-python -m pip install Pillow
-```
+1. **安装**：把 star-emotion-carousel 目录放进 Agent 的 skills 目录（如 `~/.codex/skills/`）；运行缺 Pillow 时执行 `python -m pip install Pillow`。
+2. **给文案**：一篇已经写好的中文正文。
+3. **说清风格**：从六种内置风格里选一个，或让 Agent 按内容推荐。
+4. **收成果**：排好的轮播图与发布文案。
 
-## Use
+### 这样对 AI 说
 
-Prompt Codex after the article is finished:
+> 使用 $star-emotion-carousel，把这篇正文做成三页小红书图文，用「白桃式淡粉手稿」风格，最后给我发布文案和图片。
 
-```text
-使用 $star-emotion-carousel，把这篇正文做成三页小红书图文，
-用“白桃式淡粉手稿”风格，最后给我发布文案和图片。
-```
-
-Or choose another direction:
-
-```text
-使用 $star-emotion-carousel，这篇内容偏清醒分析，选“墨黑清醒”。
-```
+> 使用 $star-emotion-carousel，这篇内容偏清醒分析，选「墨黑清醒」。
 
 ## Scripts
 
