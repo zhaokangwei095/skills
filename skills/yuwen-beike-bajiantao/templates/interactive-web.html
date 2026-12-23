@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{课文标题} - 互动学习</title>
+<style>
+/* ===== 基础重置 ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  min-height:100vh;
+  padding:20px;
+  color:#333;
+  line-height:1.7;
+}
+
+/* ===== 容器 ===== */
+.container{
+  max-width:1100px;
+  margin:0 auto;
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+  overflow:hidden;
+}
+
+/* ===== 头部 ===== */
+.header{
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  color:#fff;
+  padding:40px 30px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.header::before{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1px);
+  background-size:30px 30px;
+  animation:drift 20s linear infinite;
+}
+@keyframes drift{
+  0%{transform:translate(0,0)}
+  100%{transform:translate(30px,30px)}
+}
+.header h1{font-size:2.6em;margin-bottom:10px;position:relative;z-index:1}
+.header p{font-size:1.15em;opacity:.92;position:relative;z-index:1}
+.header .grade-tag{
+  display:inline-block;
+  background:rgba(255,255,255,.2);
+  padding:5px 15px;
+  border-radius:20px;
+  font-size:.9em;
+  margin-top:10px;
+  backdrop-filter:blur(10px);
+  position:relative;
+  z-index:1;
+}
+
+/* ===== Tabs 标签栏 ===== */
+.tabs{
+  display:flex;
+  background:#f8f9fa;
+  border-bottom:2px solid #e0e0e0;
+  overflow-x:auto;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.tab{
+  flex:1;
+  min-width:120px;
+  padding:18px 12px;
+  text-align:center;
+  cursor:pointer;
+  font-size:1em;
+  transition:all .3s ease;
+  background:transparent;
+  border:none;
+  border-bottom:3px solid transparent;
+  color:#666;
+  white-space:nowrap;
+}
+.tab:hover{background:#e8e8e8;color:#333}
+.tab.active{
+  border-bottom:3px solid #667eea;
+  color:#667eea;
+  font-weight:600;
+  background:#fff;
+}
+.tab .tab-icon{font-size:1.3em;display:block;margin-bottom:4px}
+
+/* ===== 内容区 ===== */
+.content{padding:30px;min-height:500px}
+.tab-content{display:none;animation:fadeIn .5s ease}
+.tab-content.active{display:block}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== 通用组件 ===== */
+h2{
+  color:#667eea;
+  font-size:1.8em;
+  margin-bottom:20px;
+  padding-bottom:10px;
+  border-bottom:2px solid #f0f0f0;
+}
+h3{
+  color:#764ba2;
+  font-size:1.3em;
+  margin:20px 0 12px;
+}
+.card{
+  background:#f8f9fa;
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:15px;
+  border-left:4px solid #667eea;
+  transition:all .3s;
+}
+.card:hover{transform:translateX(5px);box-shadow:0 5px 15px rgba(0,0,0,.08)}
+
+/* ===== 生字卡片 ===== */
+.char-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+.char-card{
+  background:linear-gradient(135deg,#fff 0%,#f8f9fa 100%);
+  border:2px solid #e0e0e0;
+  border-radius:12px;
+  padding:20px 15px;
+  text-align:center;
+  cursor:pointer;
+  transition:all .3s;
+}
+.char-card:hover{
+  transform:translateY(-5px);
+  border-color:#667eea;
+  box-shadow:0 10px 25px rgba(102,126,234,.2);
+}
+.char-card .char{font-size:2.5em;font-weight:bold;color:#333;margin-bottom:8px}
+.char-card .pinyin{color:#667eea;font-size:1em;margin-bottom:6px;font-weight:500}
+.char-card .meaning{color:#888;font-size:.85em}
+.char-card.flipped{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff}
+.char-card.flipped .char,.char-card.flipped .pinyin,.char-card.flipped .meaning{color:#fff}
+
+/* ===== 课文朗读 ===== */
+.reading-section{
+  background:linear-gradient(135deg,#f8f9fa 0%,#e8e8e8 100%);
+  border-radius:12px;
+  padding:25px;
+  margin:15px 0;
+}
+.reading-paragraph{
+  font-size:1.15em;
+  line-height:2;
+  margin-bottom:15px;
+  padding:15px;
+  background:#fff;
+  border-radius:8px;
+  border-left:3px solid #667eea;
+}
+.reading-controls{
+  display:flex;
+  gap:10px;
+  margin:15px 0;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:10px 20px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  color:#fff;
+  cursor:pointer;
+  font-size:.95em;
+  transition:all .3s;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 15px rgba(102,126,234,.4)}
+.btn:active{transform:translateY(0)}
+.btn-secondary{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%)}
+.btn-success{background:linear-gradient(135deg,#43e97b 0%,#38f9d7 100%)}
+
+/* ===== 重点词句 ===== */
+.vocab-list{list-style:none;padding:0}
+.vocab-item{
+  background:#fff;
+  border:2px solid #f0f0f0;
+  border-radius:10px;
+  padding:15px 20px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:flex-start;
+  gap:15px;
+  transition:all .3s;
+}
+.vocab-item:hover{border-color:#667eea;transform:translateX(5px)}
+.vocab-word{
+  font-weight:bold;
+  color:#667eea;
+  font-size:1.2em;
+  min-width:80px;
+}
+.vocab-meaning{flex:1;color:#555}
+
+/* ===== 互动游戏 ===== */
+.game-area{
+  background:linear-gradient(135deg,#f8f9fa 0%,#fff 100%);
+  border-radius:12px;
+  padding:25px;
+  margin:15px 0;
+}
+.quiz-question{
+  background:#fff;
+  border-radius:10px;
+  padding:20px;
+  margin-bottom:15px;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+.quiz-options{display:grid;gap:10px;margin-top:15px}
+.quiz-option{
+  padding:12px 18px;
+  background:#f8f9fa;
+  border:2px solid transparent;
+  border-radius:8px;
+  cursor:pointer;
+  transition:all .2s;
+  text-align:left;
+}
+.quiz-option:hover{border-color:#667eea;background:#fff}
+.quiz-option.correct{background:#43e97b;color:#fff;border-color:#38f9d7}
+.quiz-option.wrong{background:#f5576c;color:#fff;border-color:#f5576c}
+.feedback{
+  margin-top:12px;
+  padding:10px 15px;
+  border-radius:8px;
+  font-weight:500;
+  display:none;
+}
+.feedback.show{display:block;animation:fadeIn .3s}
+.feedback.correct{background:#d4f8e8;color:#1a7f4e}
+.feedback.wrong{background:#ffe0e3;color:#b71c1c}
+
+/* ===== 自我检测 ===== */
+.score-display{
+  background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+  color:#fff;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  margin-bottom:20px;
+}
+.score-display .score{font-size:2.5em;font-weight:bold}
+.score-display .label{font-size:.95em;opacity:.9}
+
+/* ===== 页脚 ===== */
+.footer{
+  text-align:center;
+  padding:20px;
+  color:#888;
+  font-size:.9em;
+  background:#f8f9fa;
+  border-top:1px solid #e0e0e0;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width:768px){
+  body{padding:10px}
+  .header{padding:25px 15px}
+  .header h1{font-size:1.8em}
+  .tab{padding:12px 8px;font-size:.9em}
+  .tab .tab-icon{font-size:1.1em}
+  .content{padding:15px}
+  .char-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+  .char-card .char{font-size:2em}
+}
+
+/* ===== 打印样式 ===== */
+@media print{
+  body{background:#fff;padding:0}
+  .container{box-shadow:none;border-radius:0}
+  .tabs,.reading-controls,.quiz-option{cursor:default}
+  .tab-content{display:block !important;page-break-after:always}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== 头部 ===== -->
+  <div class="header">
+    <h1>📖 {课文标题}</h1>
+    <p>{课文副标题或简介}</p>
+    <span class="grade-tag">🎒 {X}年级 · 部编版</span>
+  </div>
+
+  <!-- ===== 标签栏 ===== -->
+  <div class="tabs">
+    <button class="tab active" data-tab="intro">
+      <span class="tab-icon">📘</span>课文简介
+    </button>
+    <button class="tab" data-tab="chars">
+      <span class="tab-icon">✍️</span>生字学习
+    </button>
+    <button class="tab" data-tab="reading">
+      <span class="tab-icon">📖</span>课文朗读
+    </button>
+    <button class="tab" data-tab="vocab">
+      <span class="tab-icon">💎</span>重点词句
+    </button>
+    <button class="tab" data-tab="game">
+      <span class="tab-icon">🎮</span>互动游戏
+    </button>
+    <button class="tab" data-tab="quiz">
+      <span class="tab-icon">📝</span>自我检测
+    </button>
+  </div>
+
+  <!-- ===== 内容区 ===== -->
+  <div class="content">
+
+    <!-- Tab 1: 课文简介 -->
+    <div class="tab-content active" id="intro">
+      <h2>📘 课文简介</h2>
+      <div class="card">
+        <h3>作者介绍</h3>
+        <p>{作者姓名},{作者简介}</p>
+      </div>
+      <div class="card">
+        <h3>写作背景</h3>
+        <p>{写作背景}</p>
+      </div>
+      <div class="card">
+        <h3>课文主题</h3>
+        <p>{课文主题概括}</p>
+      </div>
+      <div class="card">
+        <h3>学习目标</h3>
+        <ul style="padding-left:20px;margin-top:10px">
+          <li>{学习目标 1}</li>
+          <li>{学习目标 2}</li>
+          <li>{学习目标 3}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab 2: 生字学习 -->
+    <div class="tab-content" id="chars">
+      <h2>✍️ 生字学习</h2>
+      <p style="color:#666;margin-bottom:15px">💡 点击卡片可翻转查看释义</p>
+      <div class="char-grid">
+        <div class="char-card" onclick="this.classList.toggle('flipped')">
+          <div class="char">{生字1}</div>
+          <div class="pinyin">{pinyin1}</div>
+          <div class="meaning">{释义1}</div>
+        </div>
+        <div class="char-card" onclick="this.classList.toggle('flipped')">
+          <div class="char">{生字2}</div>
+          <div class="pinyin">{pinyin2}</div>
+          <div class="meaning">{释义2}</div>
+        </div>
+        <div class="char-card" onclick="this.classList.toggle('flipped')">
+          <div class="char">{生字3}</div>
+          <div class="pinyin">{pinyin3}</div>
+          <div class="meaning">{释义3}</div>
+        </div>
+        <div class="char-card" onclick="this.classList.toggle('flipped')">
+          <div class="char">{生字4}</div>
+          <div class="pinyin">{pinyin4}</div>
+          <div class="meaning">{释义4}</div>
+        </div>
+        <div class="char-card" onclick="this.classList.toggle('flipped')">
+          <div class="char">{生字5}</div>
+          <div class="pinyin">{pinyin5}</div>
+          <div class="meaning">{释义5}</div>
+        </div>
+        <div class="char-card" onclick="this.classList.toggle('flipped')">
+          <div class="char">{生字6}</div>
+          <div class="pinyin">{pinyin6}</div>
+          <div class="meaning">{释义6}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: 课文朗读 -->
+    <div class="tab-content" id="reading">
+      <h2>📖 课文朗读</h2>
+      <div class="reading-controls">
+        <button class="btn" onclick="speakText()">🔊 朗读全文</button>
+        <button class="btn btn-secondary" onclick="stopSpeak()">⏹ 停止</button>
+        <button class="btn btn-success" onclick="window.print()">🖨 打印</button>
+      </div>
+      <div class="reading-section">
+        <div class="reading-paragraph" id="para1">
+          <strong>第一段:</strong>{第一段内容}
+        </div>
+        <div class="reading-paragraph" id="para2">
+          <strong>第二段:</strong>{第二段内容}
+        </div>
+        <div class="reading-paragraph" id="para3">
+          <strong>第三段:</strong>{第三段内容}
+        </div>
+        <div class="reading-paragraph" id="para4">
+          <strong>第四段:</strong>{第四段内容}
+        </div>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg,#fff8e1 0%,#ffe0b2 100%);border-left-color:#ff9800">
+        <h3>🎯 朗读指导</h3>
+        <p>{朗读语气、语速、情感指导}</p>
+      </div>
+    </div>
+
+    <!-- Tab 4: 重点词句 -->
+    <div class="tab-content" id="vocab">
+      <h2>💎 重点词句</h2>
+      <ul class="vocab-list">
+        <li class="vocab-item">
+          <span class="vocab-word">{词语1}</span>
+          <span class="vocab-meaning">{释义1}</span>
+        </li>
+        <li class="vocab-item">
+          <span class="vocab-word">{词语2}</span>
+          <span class="vocab-meaning">{释义2}</span>
+        </li>
+        <li class="vocab-item">
+          <span class="vocab-word">{词语3}</span>
+          <span class="vocab-meaning">{释义3}</span>
+        </li>
+        <li class="vocab-item">
+          <span class="vocab-word">{词语4}</span>
+          <span class="vocab-meaning">{释义4}</span>
+        </li>
+      </ul>
+      <h3>✨ 重点句子赏析</h3>
+      <div class="card">
+        <p style="font-style:italic;color:#555;font-size:1.1em">"{重点句1}"</p>
+        <p style="margin-top:10px;color:#666"><strong>赏析:</strong>{赏析1}</p>
+      </div>
+      <div class="card">
+        <p style="font-style:italic;color:#555;font-size:1.1em">"{重点句2}"</p>
+        <p style="margin-top:10px;color:#666"><strong>赏析:</strong>{赏析2}</p>
+      </div>
+    </div>
+
+    <!-- Tab 5: 互动游戏 -->
+    <div class="tab-content" id="game">
+      <h2>🎮 互动游戏:课文闯关</h2>
+      <div class="score-display">
+        <div class="score" id="gameScore">0</div>
+        <div class="label">🏆 当前得分</div>
+      </div>
+      <div class="game-area">
+        <div class="quiz-question">
+          <h3>第 1 关:{游戏题1}</h3>
+          <div class="quiz-options" id="q1">
+            <div class="quiz-option" onclick="checkAnswer(this,'q1fb',true)">A. {选项A}</div>
+            <div class="quiz-option" onclick="checkAnswer(this,'q1fb',false)">B. {选项B}</div>
+            <div class="quiz-option" onclick="checkAnswer(this,'q1fb',false)">C. {选项C}</div>
+            <div class="quiz-option" onclick="checkAnswer(this,'q1fb',false)">D. {选项D}</div>
+          </div>
+          <div class="feedback" id="q1fb"></div>
+        </div>
+        <div class="quiz-question">
+          <h3>第 2 关:{游戏题2}</h3>
+          <div class="quiz-options" id="q2">
+            <div class="quiz-option" onclick="checkAnswer(this,'q2fb',false)">A. {选项A}</div>
+            <div class="quiz-option" onclick="checkAnswer(this,'q2fb',true)">B. {选项B}</div>
+            <div class="quiz-option" onclick="checkAnswer(this,'q2fb',false)">C. {选项C}</div>
+            <div class="quiz-option" onclick="checkAnswer(this,'q2fb',false)">D. {选项D}</div>
+          </div>
+          <div class="feedback" id="q2fb"></div>
+        </div>
+        <div class="quiz-question">
+          <h3>第 3 关:{游戏题3}</h3>
+          <div class="quiz-options" id="q3">
+            <div class="quiz-option" onclick="checkAnswer(this,'q3fb',false)">A. {选项A}</div>
+            <div class="quiz-option" onclick="checkAnswer(this,'q3fb',false)">B. {选项B}</div>
+            <div class="quiz-option" onclick="checkAnswer(this,'q3fb',true)">C. {选项C}</div>
+            <div class="quiz-option" onclick="checkAnswer(this,'q3fb',false)">D. {选项D}</div>
+          </div>
+          <div class="feedback" id="q3fb"></div>
+        </div>
+      </div>
+      <button class="btn btn-secondary" onclick="resetGame()" style="margin-top:15px">🔄 重新挑战</button>
+    </div>
+
+    <!-- Tab 6: 自我检测 -->
+    <div class="tab-content" id="quiz">
+      <h2>📝 自我检测</h2>
+      <p style="color:#666;margin-bottom:15px">📊 完成检测后,看看你能得多少分!</p>
+
+      <div class="quiz-question">
+        <h3>1. {检测题1}</h3>
+        <div class="quiz-options" id="t1">
+          <div class="quiz-option" onclick="checkTest(this,'t1fb',true)">{选项A}</div>
+          <div class="quiz-option" onclick="checkTest(this,'t1fb',false)">{选项B}</div>
+          <div class="quiz-option" onclick="checkTest(this,'t1fb',false)">{选项C}</div>
+        </div>
+        <div class="feedback" id="t1fb"></div>
+      </div>
+
+      <div class="quiz-question">
+        <h3>2. {检测题2}</h3>
+        <div class="quiz-options" id="t2">
+          <div class="quiz-option" onclick="checkTest(this,'t2fb',true)">{选项A}</div>
+          <div class="quiz-option" onclick="checkTest(this,'t2fb',false)">{选项B}</div>
+          <div class="quiz-option" onclick="checkTest(this,'t2fb',false)">{选项C}</div>
+        </div>
+        <div class="feedback" id="t2fb"></div>
+      </div>
+
+      <div class="quiz-question">
+        <h3>3. {检测题3}</h3>
+        <div class="quiz-options" id="t3">
+          <div class="quiz-option" onclick="checkTest(this,'t3fb',false)">{选项A}</div>
+          <div class="quiz-option" onclick="checkTest(this,'t3fb',true)">{选项B}</div>
+          <div class="quiz-option" onclick="checkTest(this,'t3fb',false)">{选项C}</div>
+        </div>
+        <div class="feedback" id="t3fb"></div>
+      </div>
+
+      <div class="score-display" id="testResult" style="display:none">
+        <div class="score" id="testScore">0/3</div>
+        <div class="label">🎉 你的测试成绩</div>
+      </div>
+      <button class="btn btn-success" onclick="showTestResult()" style="margin-top:15px">📊 查看成绩</button>
+      <button class="btn btn-secondary" onclick="resetTest()" style="margin-top:15px;margin-left:10px">🔄 重新测试</button>
+    </div>
+
+  </div>
+
+  <!-- ===== 页脚 ===== -->
+  <div class="footer">
+    <p>📚 {课文标题} · 互动学习网页 | 由 语文备课八件套 skill 生成</p>
+    <p style="margin-top:5px">© 2026 · 适用于课堂教学与自主学习</p>
+  </div>
+
+</div>
+
+<script>
+// ===== Tab 切换 =====
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ===== 朗读功能(使用浏览器 TTS)=====
+function speakText(){
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+    const paragraphs = document.querySelectorAll('.reading-paragraph');
+    let text = '';
+    paragraphs.forEach(p => text += p.textContent + '。');
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'zh-CN';
+    utter.rate = 0.85;
+    utter.pitch = 1.1;
+    window.speechSynthesis.speak(utter);
+  } else {
+    alert('您的浏览器不支持语音朗读功能');
+  }
+}
+function stopSpeak(){
+  if('speechSynthesis' in window){
+    window.speechSynthesis.cancel();
+  }
+}
+
+// ===== 互动游戏计分 =====
+let gameScore = 0;
+let answered = new Set();
+
+function checkAnswer(el, fbId, isCorrect){
+  const parent = el.parentElement;
+  const fb = document.getElementById(fbId);
+  const qId = parent.id;
+
+  if(answered.has(qId)) return;
+  answered.add(qId);
+
+  if(isCorrect){
+    el.classList.add('correct');
+    gameScore += 10;
+    fb.textContent = '🎉 答对啦!+' + 10 + '分';
+    fb.className = 'feedback show correct';
+  } else {
+    el.classList.add('wrong');
+    parent.querySelectorAll('.quiz-option').forEach(opt => {
+      if(opt.onclick.toString().includes('true')){
+        opt.classList.add('correct');
+      }
+    });
+    fb.textContent = '❌ 答错了,正确答案已标绿,再想想看!';
+    fb.className = 'feedback show wrong';
+  }
+  document.getElementById('gameScore').textContent = gameScore;
+}
+
+function resetGame(){
+  gameScore = 0;
+  answered.clear();
+  document.getElementById('gameScore').textContent = 0;
+  document.querySelectorAll('#game .quiz-option').forEach(o => {
+    o.classList.remove('correct','wrong');
+  });
+  document.querySelectorAll('#game .feedback').forEach(f => {
+    f.classList.remove('show');
+    f.textContent = '';
+  });
+}
+
+// ===== 自我检测 =====
+let testAnswers = {};
+function checkTest(el, fbId, isCorrect){
+  const parent = el.parentElement;
+  const fb = document.getElementById(fbId);
+  const qId = parent.id;
+
+  parent.querySelectorAll('.quiz-option').forEach(o => {
+    o.style.pointerEvents = 'none';
+  });
+
+  if(isCorrect){
+    el.classList.add('correct');
+    fb.textContent = '✅ 答对了!';
+    fb.className = 'feedback show correct';
+    testAnswers[qId] = true;
+  } else {
+    el.classList.add('wrong');
+    parent.querySelectorAll('.quiz-option').forEach(opt => {
+      if(opt.onclick.toString().includes('true')){
+        opt.classList.add('correct');
+      }
+    });
+    fb.textContent = '❌ 答错了,看看正确答案吧';
+    fb.className = 'feedback show wrong';
+    testAnswers[qId] = false;
+  }
+}
+
+function showTestResult(){
+  const total = Object.keys(testAnswers).length;
+  const correct = Object.values(testAnswers).filter(v => v).length;
+  const result = document.getElementById('testResult');
+  const score = document.getElementById('testScore');
+  if(total === 0){
+    alert('请先完成测试题!');
+    return;
+  }
+  score.textContent = correct + '/' + total;
+  result.style.display = 'block';
+  result.scrollIntoView({behavior:'smooth'});
+}
+
+function resetTest(){
+  testAnswers = {};
+  document.querySelectorAll('#quiz .quiz-option').forEach(o => {
+    o.classList.remove('correct','wrong');
+    o.style.pointerEvents = 'auto';
+  });
+  document.querySelectorAll('#quiz .feedback').forEach(f => {
+    f.classList.remove('show');
+    f.textContent = '';
+  });
+  document.getElementById('testResult').style.display = 'none';
+}
+
+// ===== 默认显示第一个 Tab =====
+document.querySelector('.tab').click();
+</script>
+
+</body>
+</html>

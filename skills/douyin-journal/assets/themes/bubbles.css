@@ -1,0 +1,51 @@
+:root {
+  --ground: #0032bb;
+  --panel: #063dd9;
+  --text: #ffffff;
+  --accent: #edff59;
+  --inverse: #07182a;
+  --line: #c3e7ff66;
+}
+.picture {
+  background: #093fda;
+}
+.text {
+  background: linear-gradient(22deg, #0f2eb9, #1966e6);
+}
+h1,
+h2 {
+  color: #ecff59;
+}
+.shot img,
+.miss {
+  border-radius: 90px;
+  border: 3px solid #fff;
+}
+.shot {
+  text-align: center;
+}
+.row i {
+  border-radius: 99px;
+}
+.row:nth-child(2) i {
+  background: #ffabc5;
+}
+.row:nth-child(3) i {
+  background: #80fffe;
+}
+.row:nth-child(4) i {
+  background: #ffc162;
+}
+.row:nth-child(5) i {
+  background: #d1c0ff;
+}
+.row:nth-child(6) i {
+  background: #62ffb2;
+}
+.numbers p {
+  border: none;
+}
+.numbers b {
+  font-family: Wide, sans-serif;
+  font-size: 3.6cqw;
+}

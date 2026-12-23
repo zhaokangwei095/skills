@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interactive Teaching Game"
+  short_description: "Turn literary texts into offline interactive teaching games."
+  default_prompt: "Create a self-contained interactive teaching game from this literary text."

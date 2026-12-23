@@ -1,0 +1,5 @@
+user-data/
+test-fixture/
+*.pyc
+__pycache__/
+.DS_Store
