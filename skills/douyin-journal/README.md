@@ -9,6 +9,14 @@
 
 [收藏版十款预览](references/styles.jpg) · [创作者版十款预览](references/creator/styles.jpg) · [免登录试跑](#免登录试跑) · [用自己的数据生成](#用自己的数据生成)
 
+## 演示
+
+![抖音创作者年报液态时钟实际页面截图](docs/demo-douyin-journal.jpg)
+
+*实际产物截图：用 Skill 内置的虚构摄影账号数据生成的「液态时钟」创作者年报，可点选月份查看当月作品。*
+
+[查看运行记录](docs/demo-douyin-journal.md)
+
 ## 怎么用
 
 ### 能干什么

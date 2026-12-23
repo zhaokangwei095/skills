@@ -4,6 +4,14 @@
 
 适合古诗文、散文和童话等教学素材。生成的 HTML 可以直接用浏览器打开。
 
+## 演示
+
+![桃花源记互动教学游戏第一关截图](docs/demo-interactive-teaching-game.jpg)
+
+*实际产物截图：用《桃花源记》生成的 7 场景离线闯关游戏，图为第一关；配图为程序化水墨示意，不是 AI 绘画。*
+
+[查看运行记录](docs/demo-interactive-teaching-game.md)
+
 ## 怎么用
 
 ### 能干什么

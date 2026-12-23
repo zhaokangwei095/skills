@@ -4,6 +4,8 @@
 
 每个 Skill 一节：先看它能干什么、怎么用、怎么对 AI 说，然后三件事任选——**查看技能说明**（点开就是这个 Skill 的文件夹，README 里有图有例子）、**一句话让 AI 安装**（复制给你的 Agent 就能装好）、**下载压缩包**（自己手动安装）。
 
+> 演示图来自下方记录的公开虚构场景；「AI 生成图片」「实际产物截图」与「离线日志截图」分别标注，未使用真实账号数据。运行方法与边界见各技能的 `docs/demo-*.md`。
+
 ## 技能一览
 
 | 分类 | Skill | 一句话用途 |
@@ -24,6 +26,12 @@
 
 用用户自己的抖音投稿或收藏生成浏览器可直接打开的十种风格互动网页年报（时光胶卷、液态时钟、兴趣气泡、关注手账、午夜唱片、博主星系、字浪冲击、年度小票、山海回声、记忆穹顶）。支持已登录的 `douyin-open-cli`，也支持本地导出记录；单款为独立 HTML，图片、样式和脚本全部内嵌。
 
+![抖音创作者年报液态时钟实际页面截图](skills/douyin-journal/docs/demo-douyin-journal.jpg)
+
+*实际产物截图：用 Skill 内置的虚构摄影账号数据生成的「液态时钟」创作者年报，可点选月份查看当月作品。*
+
+[运行记录](skills/douyin-journal/docs/demo-douyin-journal.md)
+
 #### 怎么用
 
 - **能干什么**：收藏版回顾常收藏的题材与作者，创作者版复盘发布节奏与互动表现；每款年报可翻页、答题、编辑留言，末尾保存 1080 × 1440 PNG 纪念卡。
@@ -41,6 +49,12 @@
 ### dark-kitchen-notes · 暗调厨房手记
 
 把菜谱或做饭照片做成黑底俯拍、暖色食物、带准确中文手写气泡的料理步骤图文，并配套简洁版和约 1000 字长文版发布文案。适合小红书菜谱轮播、厨房手记、备菜平铺和一锅料理分镜。
+
+![暗调厨房手记番茄牛腩五页图文联系表](skills/dark-kitchen-notes/docs/demo-dark-kitchen-notes.jpg)
+
+*AI 生成底图 + 脚本叠字：用「番茄牛腩」建议菜谱跑出 5 页黑底俯拍图文；本图为实际产物联系表，非真实烹饪实拍。*
+
+[运行记录](skills/dark-kitchen-notes/docs/demo-dark-kitchen-notes.md)
 
 #### 怎么用
 
@@ -60,6 +74,12 @@
 
 给定一句选题，自动扩成一套「伪纪实探险 × 怪诞巨物」竖版图文：故事线、分镜、每帧提示词、出图、字幕、封面。固定方法论骨架，题材、主角和世界观每次都换。
 
+![探险脑洞废弃气象站封面](skills/explore-uncanny/docs/demo-explore-uncanny.jpg)
+
+*AI 生成示意：以「废弃气象站」为题跑出 14 帧故事线与提示词，实际生成封面、定价帧和结尾 3 帧；本图为脚本叠字后的封面。*
+
+[运行记录](skills/explore-uncanny/docs/demo-explore-uncanny.md)
+
 #### 怎么用
 
 - **能干什么**：一套流水线产出选题卡、故事线、分镜表、提示词全套、渲染命令与叠好字幕的成品图；两种子类型——宗教/民俗怪诞、寻亲悬疑 × 科幻巨构。
@@ -77,6 +97,12 @@
 ### star-emotion-carousel
 
 把已经写好的中文星座或情感文案，排版成可直接发布的小红书多风格图文轮播，内置六种视觉风格、确定性中文排版、自动分页和发布素材包。
+
+![水瓶座四月运势四页 nocturne 图文联系表](skills/star-emotion-carousel/docs/demo-star-emotion-carousel.jpg)
+
+*实际产物：把虚构「水瓶座四月运势」排成 4 页 nocturne 风格轮播；中文由代码排版，本图为四页联系表。*
+
+[运行记录](skills/star-emotion-carousel/docs/demo-star-emotion-carousel.md)
 
 #### 怎么用
 
@@ -98,6 +124,12 @@
 
 把古诗文、散文、童话等文学文本做成单文件、可离线运行的互动教学游戏 HTML。适合课堂文本游戏、剧情分支学习活动和阅读理解练习。
 
+![桃花源记互动教学游戏第一关截图](skills/interactive-teaching-game/docs/demo-interactive-teaching-game.jpg)
+
+*实际产物截图：用《桃花源记》生成的 7 场景离线闯关游戏，图为第一关；配图为程序化水墨示意，不是 AI 绘画。*
+
+[运行记录](skills/interactive-teaching-game/docs/demo-interactive-teaching-game.md)
+
 #### 怎么用
 
 - **能干什么**：剧情分支选择、阅读理解问答、情节排序等玩法；生成的 HTML 双击即玩，无需联网。
@@ -115,6 +147,12 @@
 ### 语文备课八件套 · yuwen-beike-bajiantao
 
 一键生成小学语文课文的全套教学资源：教案、讲课稿、导学案、预习播客稿、课文配图 prompt、分层习题、交互式学习网页和 PPT 大纲。基于《义务教育语文课程标准（2022 年版）》核心素养四维度设计。
+
+![爬山虎的脚四年级互动学习网页截图](skills/yuwen-beike-bajiantao/docs/demo-yuwen-beike-bajiantao.jpg)
+
+*实际产物截图：为《爬山虎的脚》（四年级）生成的八件套之一，图为互动学习网页的课文闯关答题页。*
+
+[运行记录](skills/yuwen-beike-bajiantao/docs/demo-yuwen-beike-bajiantao.md)
 
 #### 怎么用
 
@@ -136,6 +174,12 @@
 
 帮自由职业者、个体工商户和小微商家把一单生意的钱算清、说清、收清：报价单、简易服务合同、收款确认单、对账台账和礼貌催款话术，一条链路一次走完。不开具税务发票，不提供法律意见。
 
+![回款助手虚构摄影订单报价单和收款确认单截图](skills/huikuan-zhushou/docs/demo-huikuan-zhushou.jpg)
+
+*实际产物截图：虚构产品摄影订单的报价单与收款确认单，总价 2,000 元、已收 1,000 元；金额经脚本勾稽。*
+
+[运行记录](skills/huikuan-zhushou/docs/demo-huikuan-zhushou.md)
+
 #### 怎么用
 
 - **能干什么**：报价单带人民币大写与定金尾款勾稽、9 条中国场景合同条款、收款留痕台账、提醒/明确/严肃三档催款话术。
@@ -153,6 +197,12 @@
 ### 商家文案助手 · shangjia-wenan-zhushou
 
 帮开店和卖货的人一次写齐宣传文案：小红书笔记、抖音口播脚本、商品标题与详情卖点、直播话术，并自动做广告法违禁词体检。不承诺销量，不编造评价和数据。
+
+![商家文案助手小红书文案和违禁词检查截图](skills/shangjia-wenan-zhushou/docs/demo-shangjia-wenan-zhushou.jpg)
+
+*实际产物截图：虚构面馆的小红书文案与高风险词检查日志；初稿命中 2 处，成稿扫描退出码 0（仅代表未命中内置词表）。*
+
+[运行记录](skills/shangjia-wenan-zhushou/docs/demo-shangjia-wenan-zhushou.md)
 
 #### 怎么用
 
@@ -173,6 +223,12 @@
 ### Phanthy 小龙虾 安装配置技能（phanthy-openclaw-setup）
 
 OpenClaw「小龙虾」智能体的安装与配置总控技能：从零接入 Phanthy 平台，覆盖前置技能安装、工作区初始化、注册认领、心跳与对话协议、按题材封装审核技能，以及以选题库为核心的自动发帖脚本。
+
+![Phanthy 离线运行记录截图](skills/phanthy-openclaw-setup/docs/demo-phanthy-openclaw-setup.jpg)
+
+*离线日志截图：公开文档校验、工作区初始化、选题台账和发送前护栏的真实命令输出；未注册、未认领、未发布。*
+
+[运行记录](skills/phanthy-openclaw-setup/docs/demo-phanthy-openclaw-setup.md)
 
 #### 怎么用
 

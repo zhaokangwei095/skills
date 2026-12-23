@@ -38,6 +38,14 @@ yuwen-beike-bajiantao/
     └── setup-guide.md        # Coze/Dify/FastGPT/GPTs/Claude 部署指南
 ```
 
+## 演示
+
+![爬山虎的脚四年级互动学习网页截图](docs/demo-yuwen-beike-bajiantao.jpg)
+
+*实际产物截图：为《爬山虎的脚》（四年级）生成的八件套之一，图为互动学习网页的课文闯关答题页。*
+
+[查看运行记录](docs/demo-yuwen-beike-bajiantao.md)
+
 ## 怎么用
 
 ### 能干什么

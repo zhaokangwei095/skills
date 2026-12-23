@@ -52,6 +52,14 @@ owns the title, focus statement, body copy, or layout.
 the renderer adds a stronger upper-left wash so the generated subject cannot
 compete with the Chinese reading hierarchy.
 
+## 演示
+
+![水瓶座四月运势四页 nocturne 图文联系表](docs/demo-star-emotion-carousel.jpg)
+
+*实际产物：把虚构「水瓶座四月运势」排成 4 页 nocturne 风格轮播；中文由代码排版，本图为四页联系表。*
+
+[查看运行记录](docs/demo-star-emotion-carousel.md)
+
 ## 怎么用
 
 ### 能干什么
