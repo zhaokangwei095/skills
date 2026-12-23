@@ -70,7 +70,7 @@ compete with the Chinese reading hierarchy.
 
 ### 怎么用
 
-1. **安装**：把 star-emotion-carousel 目录放进 Agent 的 skills 目录（如 `~/.codex/skills/`）；运行缺 Pillow 时执行 `python -m pip install Pillow`。
+1. **安装**：把 star-emotion-carousel 目录放进 Agent 的 skills 目录；运行缺 Pillow 时执行 `python -m pip install Pillow`。
 2. **给文案**：一篇已经写好的中文正文。
 3. **说清风格**：从六种内置风格里选一个，或让 Agent 按内容推荐。
 4. **收成果**：排好的轮播图与发布文案。

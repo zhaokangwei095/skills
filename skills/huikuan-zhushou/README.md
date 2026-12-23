@@ -30,7 +30,7 @@
 
 ### 怎么用
 
-1. **安装**：把本仓库文件夹放进你的 Agent 的 skills 目录（如 Claude Code 的 `~/.claude/skills/`、Codex/Cursor 等支持 SKILL.md 的工具）。
+1. **安装**：把本仓库文件夹放进你的 Agent 的 skills 目录（Claude Code、Codex/Cursor 等支持 SKILL.md 的工具）。
 2. **给信息**：项目内容、金额和收款安排，越具体越好。
 3. **说清要哪一份**：报价单、简易服务合同、收款确认单、对账台账或催款话术，可以一次要全套。
 

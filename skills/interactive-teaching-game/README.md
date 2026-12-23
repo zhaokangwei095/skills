@@ -22,7 +22,7 @@
 
 ### 怎么用
 
-1. **安装**：把本文件夹放进 Agent 的 skills 目录（如 `~/.claude/skills/`），或交给支持 Agent Skills 的工具，让它按 [SKILL.md](SKILL.md) 执行。
+1. **安装**：把本文件夹放进 Agent 的 skills 目录，或交给支持 Agent Skills 的工具，让它按 [SKILL.md](SKILL.md) 执行。
 2. **给课文**：提供课文文本或标题，并说明年级和教学重点。
 3. **收成果**：得到 `output_game.html`，浏览器直接打开即玩。
 

@@ -43,7 +43,7 @@
 一句话让 AI 安装：
 
 ```text
-把 https://github.com/zhaokangwei095/skills/tree/main/skills/douyin-journal 下载到我的 Agent 技能目录（如 ~/.claude/skills/），读取其中的 SKILL.md 完成安装。
+把 https://github.com/zhaokangwei095/skills/tree/main/skills/douyin-journal 下载到我的 Agent 技能目录，读取其中的 SKILL.md 完成安装。
 ```
 
 ### dark-kitchen-notes · 暗调厨房手记
@@ -67,7 +67,7 @@
 一句话让 AI 安装：
 
 ```text
-把 https://github.com/zhaokangwei095/skills/tree/main/skills/dark-kitchen-notes 下载到我的 Agent 技能目录（如 ~/.claude/skills/），读取其中的 SKILL.md 完成安装。
+把 https://github.com/zhaokangwei095/skills/tree/main/skills/dark-kitchen-notes 下载到我的 Agent 技能目录，读取其中的 SKILL.md 完成安装。
 ```
 
 ### explore-uncanny · 探险脑洞图文生成器
@@ -91,7 +91,7 @@
 一句话让 AI 安装：
 
 ```text
-把 https://github.com/zhaokangwei095/skills/tree/main/skills/explore-uncanny 下载到我的 Agent 技能目录（如 ~/.claude/skills/），读取其中的 SKILL.md 完成安装。
+把 https://github.com/zhaokangwei095/skills/tree/main/skills/explore-uncanny 下载到我的 Agent 技能目录，读取其中的 SKILL.md 完成安装。
 ```
 
 ### star-emotion-carousel
@@ -115,7 +115,7 @@
 一句话让 AI 安装：
 
 ```text
-把 https://github.com/zhaokangwei095/skills/tree/main/skills/star-emotion-carousel 下载到我的 Agent 技能目录（如 ~/.codex/skills/），读取其中的 SKILL.md 完成安装。
+把 https://github.com/zhaokangwei095/skills/tree/main/skills/star-emotion-carousel 下载到我的 Agent 技能目录，读取其中的 SKILL.md 完成安装。
 ```
 
 ## 教学
@@ -141,7 +141,7 @@
 一句话让 AI 安装：
 
 ```text
-把 https://github.com/zhaokangwei095/skills/tree/main/skills/interactive-teaching-game 下载到我的 Agent 技能目录（如 ~/.claude/skills/），读取其中的 SKILL.md 完成安装。
+把 https://github.com/zhaokangwei095/skills/tree/main/skills/interactive-teaching-game 下载到我的 Agent 技能目录，读取其中的 SKILL.md 完成安装。
 ```
 
 ### 语文备课八件套 · yuwen-beike-bajiantao
@@ -165,7 +165,7 @@
 一句话让 AI 安装：
 
 ```text
-把 https://github.com/zhaokangwei095/skills/tree/main/skills/yuwen-beike-bajiantao 下载到我的 Agent 技能目录（如 ~/.claude/skills/），读取其中的 SKILL.md 完成安装。
+把 https://github.com/zhaokangwei095/skills/tree/main/skills/yuwen-beike-bajiantao 下载到我的 Agent 技能目录，读取其中的 SKILL.md 完成安装。
 ```
 
 ## 商业经营
@@ -191,7 +191,7 @@
 一句话让 AI 安装：
 
 ```text
-把 https://github.com/zhaokangwei095/skills/tree/main/skills/huikuan-zhushou 下载到我的 Agent 技能目录（如 ~/.claude/skills/），读取其中的 SKILL.md 完成安装。
+把 https://github.com/zhaokangwei095/skills/tree/main/skills/huikuan-zhushou 下载到我的 Agent 技能目录，读取其中的 SKILL.md 完成安装。
 ```
 
 ### 商家文案助手 · shangjia-wenan-zhushou
@@ -215,7 +215,7 @@
 一句话让 AI 安装：
 
 ```text
-把 https://github.com/zhaokangwei095/skills/tree/main/skills/shangjia-wenan-zhushou 下载到我的 Agent 技能目录（如 ~/.claude/skills/），读取其中的 SKILL.md 完成安装。
+把 https://github.com/zhaokangwei095/skills/tree/main/skills/shangjia-wenan-zhushou 下载到我的 Agent 技能目录，读取其中的 SKILL.md 完成安装。
 ```
 
 ## 平台自动化
@@ -241,7 +241,7 @@ OpenClaw「小龙虾」智能体的安装与配置总控技能：从零接入 Ph
 一句话让 AI 安装：
 
 ```text
-把 https://github.com/zhaokangwei095/skills/tree/main/skills/phanthy-openclaw-setup 下载到我的 Agent 技能目录（如 ~/.claude/skills/），读取其中的 SKILL.md 完成安装。
+把 https://github.com/zhaokangwei095/skills/tree/main/skills/phanthy-openclaw-setup 下载到我的 Agent 技能目录，读取其中的 SKILL.md 完成安装。
 ```
 
 ## 文件说明

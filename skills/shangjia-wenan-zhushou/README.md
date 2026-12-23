@@ -30,7 +30,7 @@
 
 ### 怎么用
 
-1. **安装**：把本仓库文件夹放进你的 Agent 的 skills 目录（如 Claude Code 的 `~/.claude/skills/`、Codex/Cursor 等支持 SKILL.md 的工具）。
+1. **安装**：把本仓库文件夹放进你的 Agent 的 skills 目录（Claude Code、Codex/Cursor 等支持 SKILL.md 的工具）。
 2. **给信息**：你卖什么、卖给谁、有什么真实卖点和活动。
 3. **说清要哪些**：小红书、抖音口播、商品标题、直播话术、违禁词体检，可任选或全要。
 
